@@ -60,8 +60,7 @@ Out of scope: talking to the new session afterwards (SendMessage; across account
 ## Talking to the new session across accounts
 
 Sessions under different accounts do not see each other in `ListAgents`, so SendMessage
-cannot reach them (verified 2026-11-04). Use `herdr agent prompt <name>` or `~/dispatch/`
-task files instead. Put the right channel in the opening's "who to report back to" line.
+cannot reach them (verified 2026-11-04). Use `herdr agent prompt <name>` instead. Put the right channel in the opening's "who to report back to" line.
 
 ## Opening checklist (reminder, not a template)
 
