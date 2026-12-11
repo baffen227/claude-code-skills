@@ -113,19 +113,19 @@ from the repo `CLAUDE.md` (write `none stated` if it gives none).
 
 ### 4.1 觸發 Codex Review
 
-使用 OpenAI 官方 codex plugin 的 `/codex:adversarial-review` (可帶 focus prompt)，或 `/codex:review --background` + `/codex:status` 輪詢。
+codex plugin 的審查指令 (`/codex:adversarial-review`、`/codex:review`、`/codex:status`) 設了 `disable-model-invocation`，只能由使用者輸入。每輪給使用者一行可直接貼上的指令 `/codex:adversarial-review --wait <focus>`，請使用者執行；Codex 輸出回到對話後再評估。
 
-在 context 中加入 adversarial focus:
+focus 文字:
 
 > Focus on finding blind spots that the implementation author and Agent B reviewer
 > may have both missed. Look for: implicit assumptions, protocol edge cases,
 > timeout logic, startup race conditions, and the risk areas the repo CLAUDE.md names.
 
-**Codex 空輸出/未收完**: 改有界重試——最多 3 次 re-poll，每次遵守既有 codex 安全規則: 指令帶 `timeout 120`，超過 30 秒無輸出即視為卡住並終止 (規則出處: knowledge-os CLAUDE.md「Codex CLI 安全注意事項」，OOM 事故換來的)。3 次仍無輸出就停，回報「Codex 無輸出」，交使用者裁決重跑或跳過。禁止無上限輪詢。
+**Codex 空輸出/未收完**: 回報「Codex 無輸出」，由使用者決定重跑或跳過。
 
 ### 4.2 Codex Consensus Loop
 
-每輪跑 `/codex:adversarial-review`，Claude 逐項評估 findings (同意 / 不同意 / 部分同意)，apply 同意項，re-run 直到 Codex 找不到 new issues。
+每輪請使用者跑 `/codex:adversarial-review --wait <focus>`，Claude 逐項評估 findings (同意 / 不同意 / 部分同意)，apply 同意項，re-run 直到 Codex 找不到 new issues。
 
 同樣規則:
 - 預設不限次數，直到共識
