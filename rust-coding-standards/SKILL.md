@@ -1,11 +1,11 @@
 ---
 name: rust-coding-standards
-description: Use when reviewing or writing Rust code in any project, or when a review finding needs canonical rule wording with rule IDs. Generic sets CC (clean code) / MIN (minimalism) / MOD (modularity) apply to all Rust code; nova-era sets ERR / BND / CON / FFI / NAME / DOC / TEST / GATE / REV (snafu error conventions, fail-closed design, const-assert discipline, no_std / embassy patterns, STL / FFI rules, gate-script hardening) bind BTBU firmware repos — nova (adlink-protocol / coordinator-core / tasks / self-test / bsp-* / firmware bins, incl. justfile and bench gate scripts) and siblings — and serve as reference elsewhere.
+description: Use when reviewing or writing Rust code in any project, or when a review finding needs canonical rule wording with rule IDs. Generic sets CC (clean code) / MIN (minimalism) / MOD (modularity) apply to all Rust code; nova-era sets ERR / BND / CON / FFI / NAME / DOC / TEST / GATE / REV (snafu error conventions, fail-closed design, const-assert discipline, no_std / embassy patterns, STL / FFI rules, gate-script hardening) bind BTBU firmware repos other than nova (nova itself follows its root CODING_STANDARDS.md) and serve as reference elsewhere.
 ---
 
 # Rust Coding Standards
 
-本 skill 收個人 Rust 撰碼準則全文,適用所有 Rust 專案:CC / MIN / MOD 三組通用;`nova-conventions.md` 是 BTBU 韌體 (nova 與 sibling repos) 的紅線,其他專案當參考。也是各專案 `CLAUDE.md` 紅線引用的 cold path 正本、dual-review 時 Agent B / Codex 引規則的 canonical 依據。
+本 skill 收個人 Rust 撰碼準則全文,適用所有 Rust 專案:CC / MIN / MOD 三組通用;`nova-conventions.md` 是 BTBU 韌體 sibling repos 的紅線,其他專案當參考;nova 本身以 repo 根目錄 `CODING_STANDARDS.md` 為準。也是各專案 `CLAUDE.md` 紅線引用的 cold path 正本、dual-review 時 Agent B / Codex 引規則的 canonical 依據。
 
 ## 定位 (2026-08-09 更新)
 
