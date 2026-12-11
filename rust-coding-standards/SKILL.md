@@ -34,5 +34,5 @@ description: Use when reviewing or writing Rust code in any project, or when a r
 
 1. 選對層:函式形狀 / 範圍 / 分層 → CC / MIN / MOD;error、契約、no_std、FFI、測試、關卡 → `nova-conventions.md` 對應段;架構落點、模組佈局、共享狀態 primitive、協定模組切分 → `team-embedded-guideline.md`(團隊層,衝突註記先讀)。非 BTBU 專案引 nova-conventions 時以「建議 + 出處」提出,不當紅線——條文蒸餾自 nova,snafu / embassy 這類選型慣例未必適用他處
 2. 引規則給編號 + canonical 措辭(例:「BND-1: 靜默毀損類契約必須 runtime enforce」),出處在條目內(PR 編號 / commit sha)
-3. 三層 SOT 都查無依據的判斷,標「reviewer judgment」,不冒充有據(SOT 階層見 `~/.claude/rules/rust-review-sot.md`,碰 Rust 檔自動載入)
+3. 兩層 SOT 都查無依據的判斷,標「reviewer judgment」,不冒充有據(SOT 階層見 `~/.claude/rules/rust-review-sot.md`,碰 Rust 檔自動載入)
 4. 回頭確認專案 `CLAUDE.md` 紅線摘要與本 skill 對齊
