@@ -47,14 +47,15 @@ code is the gate — not your own reading of the handoff.
 
 ## Procedure
 
-Do these in order. Every mutating step (commit, push, ClickUp write, doc write) is
-human-in-the-loop: **list exactly what you will do, then wait for the user's go before
-doing it.** Never batch them into one unattended run.
+Do these in order. Commits, pushes, and ClickUp writes change shared or outward-facing
+state: **list exactly what you will do, then wait for the user's go before doing it**,
+unless the repo's CLAUDE.md already authorizes that action. Writing the handoff file into
+the repo (step 5) is local and reversible; do it without asking.
 
 1. **Enumerate touched repos.** For each repo this session changed, `git -C <repo> status`.
    Propose commits for outstanding work — but **ask first** before committing generated
    directories or dirty files this session did not create (surface them, don't fold them
-   in). After the user approves, commit and push. Record each repo's resulting hash from
+   in). After the user approves (or the repo's CLAUDE.md authorizes it), commit and push. Record each repo's resulting hash from
    `git rev-parse`.
 2. **Run each repo's gate set.** Find the gate commands in that repo's CLAUDE.md or
    justfile (e.g. `just check`, `cargo fmt --check`, `cargo clippy`, tests). Run each and
