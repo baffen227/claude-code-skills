@@ -1,6 +1,6 @@
 ---
 name: uv-python-setup
-description: Initialize Python uv development environment in any repository. Use when user says "初始化 Python 環境", "設定 uv", "setup python", or when another skill needs a Python environment. Sets up uv, pyproject.toml, project structure (scripts/, tests/), and updates CLAUDE.md with Python conventions. Optionally configures ruff linter/formatter and pre-commit hooks.
+description: Initialize Python uv development environment in any repository. Use when user says "初始化 Python 環境", "設定 uv", "setup python". Sets up uv, pyproject.toml, project structure (scripts/, tests/), and updates CLAUDE.md with Python conventions. Optionally configures ruff linter/formatter and pre-commit hooks.
 ---
 
 # uv-python-setup

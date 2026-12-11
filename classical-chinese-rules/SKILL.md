@@ -9,7 +9,7 @@ Canonical literature note (covering p.14–156) ships inside this skill's repo:
 
 `~/.claude/skills/classical-chinese-rules/references/翻譯研究筆記.md`
 
-**When this skill fires**: Read the full note above with the Read tool and apply 思果's rules to the current task. Do NOT duplicate the note's content into this SKILL.md — the `references/` file is the single source of truth. Because the note lives in the skill repo (not the Obsidian vault), this skill works on any machine where the skills repo is deployed — no vault required.
+**When this skill fires**: Read the full note above with the Read tool and apply 思果's rules to the current task. Do NOT duplicate the note's content into this SKILL.md — the `references/` file is the single source of truth.
 
 ## Scope (chapter anchors in the note)
 

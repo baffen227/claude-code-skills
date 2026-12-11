@@ -82,7 +82,7 @@ cd ~/Projects/claude-code-skills && ./setup.sh
 | Plugin | 來源 | 用途 |
 |--------|------|------|
 | [openai/codex-plugin-cc](https://github.com/openai/codex) | Claude Code marketplace | `/codex:rescue`、`/codex:setup` 等 Codex 整合指令 |
-| [kepano/obsidian-skills](https://github.com/kepano/obsidian-skills) | Claude Code marketplace | `obsidian:obsidian-cli`、`obsidian:obsidian-markdown` 等 Obsidian 檔案操作 skill |
+| [kepano/obsidian-skills](https://github.com/kepano/obsidian-skills) | Claude Code marketplace | Obsidian 檔案操作 skill；2026-10-17 隨 vault 暫停停用 |
 
 安裝:
 
@@ -134,7 +134,7 @@ uv-python-setup/
 
 | 層 | 位置 | 觸發 | 作用 |
 |----|------|------|------|
-| **Hot path** — Output Style | `~/.claude/output-styles/concise-tw.md` | 每 session 自動載入 system prompt (需先用 `/config` 啟用) | 14 條思果語法鐵律 + 8 類 anti-pattern (50+ 禁例)，always active，處理 80% 常見錯 |
+| **Hot path** — Output Style | `~/.claude/output-styles/concise-tw.md` | 每 session 自動載入 system prompt (需先用 `/config` 啟用) | 14 條思果語法鐵律 + 7 類 anti-pattern，always active，處理 80% 常見錯 |
 | **Cold path** — 本 skill | `~/.claude/skills/classical-chinese-rules/` | 使用者說「校稿」「潤稿」「歐化」等關鍵字，或手動 `/classical-chinese-rules` | 載入完整的 `references/翻譯研究筆記.md` (464 行)，處理 hot path 之外的深度規則 (十條「的」字細則、代名詞使用、節奏平仄) |
 
 **Single source of truth**: 思果筆記收在 repo 內 `references/翻譯研究筆記.md`，skill 直接讀它、隨 repo 跨機同步，不需 Obsidian vault。要擴充筆記就改這個檔再 commit，skill 下次觸發自動跟上。
@@ -223,11 +223,11 @@ zettel-atomizer/
 
 ### rust-coding-standards
 
-審查或撰寫 BTBU 韌體 Rust（`nrg-prototype`、INT-004 / INT-005 / MCU Self Test、FMEA）時，載入一整套 Rust 品質紀律做深度把關。
+審查或撰寫任何 Rust 程式碼時，載入一整套 Rust 品質紀律做深度把關。CC / MIN / MOD 通用；`nova-conventions.md` 綁 BTBU 韌體 sibling repos，nova 本身以 repo 的 `CODING_STANDARDS.md` 為準。
 
 **觸發**：「review Rust」、撰寫韌體 Rust，或 CLAUDE.md 的 red-line 引用 clean-code / minimalism / modularity 規則時。
 
-**載入內容**：`clean-code.md`、`minimalism.md`、`modularity.md` 三份核心紀律，外加 dual-review 設計與 idiomatic-rust 計畫作補充。
+**載入內容**：`clean-code.md`、`minimalism.md`、`modularity.md` 三份核心紀律，加上 `nova-conventions.md` 與團隊層的 `team-embedded-guideline.md`。
 
 **檔案結構**
 
@@ -262,7 +262,7 @@ dual-review/
 
 ### wrapup
 
-session 收尾儀式一鍵化。逐一盤點本 session 動過的 repo（commit/push）、跑該 repo 的 gate set 逐項報 exit code、更新 ClickUp 票、（有設計決策時）代擬 Wiki/docs 頁，最後產出下次 session 的交接 prompt。commit、push、ClickUp 每步都先列出要做什麼、等使用者點頭才動手。
+session 收尾儀式一鍵化。逐一盤點本 session 動過的 repo（commit/push）、跑該 repo 的 gate set 逐項報 exit code、更新 ClickUp 票、（有設計決策時）代擬 Wiki/docs 頁，最後產出下次 session 的交接 prompt。commit、push、ClickUp 每步都先列出要做什麼、等使用者點頭才動手；repo CLAUDE.md 已授權的照它，交接檔直接寫。
 
 核心是**交接驗證閘**：交接 prompt 尾端帶 `wrapup-verify` 機器區塊，`scripts/verify-handoff.sh` 逐項驗三要件——(i) 各 repo 的 commit hash 用 `git rev-parse` 實查存在、(ii) 各 gate 的 exit code、(iii) 未竟事項清單。缺一腳本 exit 非零，skill 不得回報「收尾完成」。這一閘擋未查證斷言跨 session 傳播（概念借自 swarm-forge 的機器驗證出站閘）。交接 prompt 落 repo（`tasks.md` 或 `docs/`），不落 `/tmp`。
 

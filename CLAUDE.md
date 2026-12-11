@@ -55,5 +55,5 @@ skill-name/
 ## Language
 
 - 技術文件: 中英混合
-- SKILL.md: 英文為主 (Claude Code 消費);服務繁中寫作的 skill (`distill`、`zettel-atomizer`) 用繁中
+- SKILL.md: 流程型 skill 以英文為主;規則條文或審查流程本身是繁中的 skill (`rust-coding-standards`、`dual-review`) 用繁中
 - README.md: Traditional Chinese (人類閱讀)

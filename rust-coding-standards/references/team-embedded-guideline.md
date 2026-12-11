@@ -8,8 +8,8 @@
 > **與 nova 現況的已知衝突 — 引用本檔前必讀**:
 >
 > 1. **B5 `[workspace.lints]`**:nova 現況「無 `[workspace.lints]`,lint 靠各 recipe 的 `-D warnings` CLI flag;新 crate 加 `[lints] workspace = true` 會報 workspace.lints was not defined」(nova CLAUDE.md)。B5 是目標態,遷移是獨立工作項,不得在一般 PR 順手照抄。profile 設定同理,先比對 nova root `Cargo.toml` 現況。
-> 2. **§A「task/ 只透過 trait 碰 bsp」**:與 nova co-design 紅線直接衝突 —「別引入 `CanDriver` trait;`tasks` 維持 concrete `AdlinkBufferedCanFd`,泛型化是 co-design 後的事」(nova CLAUDE.md co-design 邊界)。不得據本檔單方引入 trait 邊界。
-> 3. **六資料夾架構與 mod.rs 模組佈局**:目標態。nova 現況 = `bins/crates/tests/vendor/experiments`,crates 內多為平鋪檔案。既有碼不因本檔順手重構(MIN-2);新模組可照本檔佈局。
+> 2. **§A「task/ 只透過 trait 碰 bsp」**:與 nova co-design 紅線直接衝突 —「別引入 `CanDriver` trait;`app` 的 task 維持 concrete `AdlinkBufferedCanFd`,泛型化是 co-design 後的事」(nova CLAUDE.md co-design 邊界)。不得據本檔單方引入 trait 邊界。
+> 3. **六資料夾架構與 mod.rs 模組佈局**:目標態。nova 現況是 `app/`、`bins/`、`bsp/`、`common/`、`protocol/`、`setting/`、`testsuite/` 等頂層目錄,不是本檔的六資料夾。既有碼不因本檔順手重構(MIN-2);新模組可照本檔佈局。
 > 4. **§D 引用來源階層**:第一層 hand-curated atomic notes 在個人環境已撤;依據從官方 canon 起算,階層以 `~/.claude/rules/rust-review-sot.md`(兩層)為準。
 >
 > 衝突時優先序:**專案 CLAUDE.md 紅線 + co-design 邊界 > 本檔(團隊層) > 個人層條文 > reviewer judgment**。§C 的「尚未拍板」清單遇到就問,不自行決定。
