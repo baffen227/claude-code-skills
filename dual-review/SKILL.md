@@ -46,7 +46,8 @@ Read these coding standards before reviewing:
 - ~/.claude/skills/rust-coding-standards/references/clean-code.md
 - ~/.claude/skills/rust-coding-standards/references/minimalism.md
 - ~/.claude/skills/rust-coding-standards/references/modularity.md
-- ~/.claude/skills/rust-coding-standards/references/nova-conventions.md
+- the repo's root CODING_STANDARDS.md if it has one (nova does); otherwise
+  ~/.claude/skills/rust-coding-standards/references/nova-conventions.md
 - ~/.claude/skills/rust-coding-standards/references/team-embedded-guideline.md
   (team-level; read its header conflict notes first — the project CLAUDE.md
   red lines and co-design boundaries override it; its §B8 checklist applies,
@@ -63,7 +64,9 @@ names, comments citing internal planning coordinates, mechanism-level calls
 that hide their intent).
 
 For each issue found, classify severity:
-- P1 (must fix): Violates a rule or introduces defect
+- P1 (must fix): Introduces a defect, or violates a red line that binds this
+  repo (repo CLAUDE.md, repo CODING_STANDARDS.md). Any other rule is at most P2,
+  cited with its source
 - P2 (should fix): Reduces clarity or maintainability
 - P3 (suggestion): Optional improvement
 
