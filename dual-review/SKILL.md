@@ -102,7 +102,7 @@ from the repo `CLAUDE.md` (write `none stated` if it gives none).
 ### 3.3 Iterate
 
 1. Apply 同意的 fixes
-2. **每個 fix 套用後，立即 spawn 一個 fresh agent 只審該 fix 的 diff**，不等整輪 re-review——round-1 fix 曾帶進比原 bug 更糟的 P1 regression (2026-07〜08 insights 報告實例)
+2. **P1 的 fix 套用後，立即 spawn 一個 fresh agent 只審該 fix 的 diff**，不等整輪 re-review；P2 / P3 的 fix 留給下一步整輪重審——round-1 fix 曾帶進比原 bug 更糟的 P1 regression (2026-07〜08 insights 報告實例)
 3. Re-spawn Agent B on updated diff (整輪)
 4. 重複直到 Agent B 找不到 new issues (共識達成)
 5. 每輪顯示: `Round N complete: M new issues found`
