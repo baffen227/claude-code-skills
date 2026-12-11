@@ -7,7 +7,8 @@ description: Use when ending a Claude Code work session and handing it off to th
 
 ## Overview
 
-One-command close-out of a work session, human-in-the-loop throughout. Codifies the
+One-command close-out of a work session; steps that change shared or outward-facing
+state wait for the user's go. Codifies the
 manual ritual that ends nearly every successful session (commit/push, gates, ClickUp,
 handoff) so it stops being retyped.
 
@@ -65,7 +66,7 @@ the repo (step 5) is local and reversible; do it without asking.
 3. **ClickUp ticket.** Only if the session maps to a ticket. If ClickUp MCP tools are not
    loaded in this session, record `ClickUp: skipped (MCP not available)` — never silently
    drop it. Export diagrams to PNG attachments (ClickUp Docs render neither Mermaid nor
-   ASCII); do not let `**` bold markers escape into visible text. List the update, wait, then write it.
+   ASCII); do not let `**` bold markers escape into visible text.
 4. **Design decision → doc page.** If the session settled a design decision, offer to
    draft the Wiki / `docs/` / ADR page per that repo's file policy. If the policy is
    unsettled, ask before writing.
@@ -124,7 +125,7 @@ All of these mean: fix the handoff and re-run the gate until it exits 0.
 
 ## Cross-harness handoff
 
-The mattpocock `handoff` skill is user-invoked (`disable-model-invocation: true`) and
-writes to the OS temp dir, so wrapup does not call it. If the user wants a cross-harness /
+The mattpocock `handoff` skill writes to the OS temp dir, which this skill's handoff
+file rules forbid, so wrapup does not call it. If the user wants a cross-harness /
 cross-tool handoff document, tell them they can type `/mattpocock-skills:handoff`
 themselves — this skill will not run it for them.
